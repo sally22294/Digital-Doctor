@@ -1,0 +1,668 @@
+<title>Dr. Sally Alrefaay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Urbanist:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: header, hero card with morphing portrait, services grid, in-page chat beside assistant intro, navy contact band. Single light look, navy + violet. */
+:root{
+  --navy:#1D3B66; --ink:#0B1A32; --deep:#0F2447; --violet:#6D4FD0; --violet-d:#4F36A8;
+  --lav:#EFEBFB; --lav2:#E3DCF7; --bg:#F5F5FA; --card:#FFFFFF; --line:#E3E4EE; --muted:#5B6474;
+  --danger:#C62F3A; --danger-bg:#FDECEE; --ok:#1E7B55; --ok-bg:#E6F4EE;
+  --cyan:#9FD3FF;
+  --font:'Urbanist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+:root[lang="ar"]{--font:'Alexandria','Urbanist',system-ui,'Segoe UI',Tahoma,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--navy)}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+bdi.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* animations (from design A) */
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(109,79,208,.5)}70%{box-shadow:0 0 0 16px rgba(109,79,208,0)}100%{box-shadow:0 0 0 0 rgba(109,79,208,0)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes robotFade{0%,38%{opacity:0;filter:blur(6px)}48%,78%{opacity:1;filter:blur(0)}88%,100%{opacity:0;filter:blur(6px)}}
+@keyframes humanFade{0%,40%{opacity:1;filter:blur(0)}48%,80%{opacity:0;filter:blur(4px)}88%,100%{opacity:1;filter:blur(0)}}
+@keyframes robotLine{0%,37%{top:0%;opacity:0}38%{opacity:1;top:0%}48%{top:100%;opacity:1}49%,77%{opacity:0;top:100%}78%{opacity:1;top:0%}88%{top:100%;opacity:1}89%,100%{opacity:0}}
+@keyframes discDark{0%,38%{background-color:#E3DCF7}48%,78%{background-color:#12275A}88%,100%{background-color:#E3DCF7}}
+@keyframes dots{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.pulse{animation:pulse 2.2s ease-out infinite}
+.floaty{animation:floaty 4s ease-in-out infinite}
+.floaty2{animation:floaty 4.6s ease-in-out .8s infinite}
+.rise{animation:rise .35s ease-out both}
+.blink{animation:blink 1.6s ease-in-out infinite}
+.human{animation:humanFade 8s ease-in-out infinite}
+.robot{animation:robotFade 8s ease-in-out infinite}
+.rline{animation:robotLine 8s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.robot{opacity:0}}
+.clip{clip-path:inset(-20% -10% 0 -10% round 0 0 190px 190px)}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.brand{font-size:18px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--violet);display:inline-block}
+.nav{display:flex;align-items:center;gap:6px}
+.nav button.lnk{border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:999px;min-height:40px}
+.nav button.lnk:hover{color:var(--navy);background:var(--lav)}
+.pill{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.pill:hover{border-color:var(--violet)}
+.pill.solid{background:var(--navy);border-color:var(--navy);color:#fff}
+.langbtn{min-width:44px;justify-content:center;font-weight:500}
+
+/* hero */
+.hero{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:40px 40px 0;display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-end}
+.hero-l{flex:1 1 380px;min-width:0;display:flex;justify-content:center}
+.stage{position:relative;width:380px;height:490px;max-width:100%}
+.disc{position:absolute;left:0;bottom:0;width:380px;height:380px;border-radius:999px;background:var(--lav2);animation:discDark 8s ease-in-out infinite}
+.clip{position:absolute;inset:0;overflow:hidden;border-radius:0 0 190px 190px}
+.portrait{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:332px;height:490px}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 100%}
+.rline{position:absolute;left:-10%;right:-10%;height:2px;background:#B7A6FF;box-shadow:0 0 14px 4px rgba(150,120,255,.8)}
+.chipf{position:absolute;top:150px;inset-inline-start:-30px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:9px 14px 9px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(11,26,50,.08);white-space:nowrap}
+.chipf .ic{width:32px;height:32px;border-radius:10px;background:var(--lav);color:var(--violet-d);display:inline-flex;align-items:center;justify-content:center}
+.chipf b{display:block;font-size:13px;font-weight:600}
+.chipf small{display:block;font-size:12px;color:var(--muted)}
+.heartf{position:absolute;top:60px;inset-inline-end:4px;width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--violet);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(11,26,50,.08)}
+.hero-r{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px;padding-bottom:46px}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;color:var(--violet-d);background:var(--lav);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500}
+h1{margin:0;font-size:clamp(34px,4.4vw,52px);line-height:1.15;font-weight:600;color:var(--ink);text-wrap:balance}
+:root[lang="ar"] h1{line-height:1.35}
+.lead{margin:0;font-size:17px;line-height:1.7;color:var(--muted);max-width:500px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.cta{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 26px 12px 14px;min-height:58px;display:inline-flex;align-items:center;gap:12px;transition:transform .15s ease}
+:root[lang="ar"] .cta{padding:12px 14px 12px 26px}
+.cta:hover{transform:translateY(-1px)}
+.cta:active{transform:scale(.98)}
+.cta .o{width:32px;height:32px;border-radius:999px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center;justify-content:center}
+.cta .t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.3;text-align:start}
+.cta .t b{font-size:17px;font-weight:500}
+.cta .t small{font-size:12px;opacity:.8}
+.cta2{background:#fff;color:var(--violet-d);border:1px solid var(--lav2);border-radius:999px;padding:0 24px;min-height:58px;display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
+.cta2:hover{border-color:var(--violet);background:var(--lav)}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.soc a:hover{border-color:var(--violet);color:var(--violet)}
+.facts{display:flex;gap:8px;flex-wrap:wrap}
+.fact{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:13px}
+
+/* sections */
+section.s{padding-block:84px 0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+:root[lang="ar"] .eyebrow{letter-spacing:0;font-size:14px}
+h2{margin:6px 0 10px;font-size:clamp(28px,3.4vw,40px);line-height:1.2;font-weight:600;color:var(--ink);text-wrap:balance}
+:root[lang="ar"] h2{line-height:1.4}
+.sub{margin:0;color:var(--muted);max-width:620px;font-size:17px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s}
+.svc:hover{border-color:var(--violet);transform:translateY(-2px)}
+.svc .ic{width:48px;height:48px;border-radius:14px;background:var(--lav);color:var(--violet-d);display:flex;align-items:center;justify-content:center}
+.svc:nth-child(even) .ic{background:#E5ECF7;color:var(--navy)}
+.svc h3{margin:0;font-size:18px;font-weight:600}
+.svc p{margin:0;font-size:15px;color:var(--muted);line-height:1.65}
+.svc-foot{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+
+/* assistant + chat */
+.assist{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start;background:var(--lav);border-radius:32px;padding:44px;margin-top:0}
+.al{display:flex;flex-direction:column;gap:22px;min-width:0}
+.avatar-big{width:76px;height:76px;border-radius:999px;background:#fff;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 24px rgba(79,54,168,.18)}
+.avatar-big img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;display:block}
+.caps{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.caps li{display:flex;gap:14px;align-items:flex-start}
+.caps .ic{flex:0 0 40px;height:40px;border-radius:12px;background:#fff;color:var(--violet-d);display:flex;align-items:center;justify-content:center}
+.caps b{display:block;font-weight:600;font-size:16px}
+.caps span{display:block;color:var(--muted);font-size:14.5px;line-height:1.6}
+.warn{display:flex;gap:12px;background:var(--danger-bg);border:1px solid #F2C4C8;border-radius:16px;padding:14px 16px;color:#6E1620;font-size:14.5px;line-height:1.6}
+.warn svg{flex:0 0 auto;color:var(--danger);margin-top:2px}
+.warn b{display:block;font-weight:600}
+.chat{height:660px;display:flex;flex-direction:column;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px rgba(79,54,168,.14);overflow:hidden;min-width:0}
+.ch{padding:12px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:#fff}
+.ch .av{width:44px;height:44px;border-radius:999px;overflow:hidden;background:var(--lav2);flex:0 0 auto}
+.ch .av img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;display:block}
+.ch .nm{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ch .nm b{font-weight:600;font-size:15px}
+.ch .nm span{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.ch .nm i{width:7px;height:7px;border-radius:99px;background:#22A06B;display:inline-block}
+.sos{margin-inline-start:auto;border:1px solid #F2C4C8;background:var(--danger-bg);color:var(--danger);border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;white-space:nowrap}
+.sos:hover{background:#FBDDE0}
+.log{flex:1 1 auto;min-height:0;overflow-y:auto;background:var(--bg);padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.m{max-width:88%;padding:10px 14px;font-size:15px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.m.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 6px}
+.m.user{align-self:flex-end;background:var(--navy);color:#fff;border-radius:18px 18px 6px 18px}
+:root[dir="rtl"] .m.bot{border-radius:18px 18px 6px 18px}
+:root[dir="rtl"] .m.user{border-radius:18px 18px 18px 6px}
+.m.wide{max-width:96%;width:100%;white-space:normal}
+.typing{display:inline-flex;gap:5px;align-items:center;padding-block:14px}
+.typing i{width:7px;height:7px;border-radius:99px;background:var(--violet);animation:dots 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.wt{font-weight:600;margin-bottom:8px;white-space:normal}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.day{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 14px;min-height:52px;text-align:center;line-height:1.3;font-size:13px;color:var(--muted)}
+.day b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.day.on{background:var(--navy);border-color:var(--navy);color:#cfd8ea}
+.day.on b{color:#fff}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.time{border:1px solid var(--lav2);background:var(--lav);color:var(--violet-d);border-radius:12px;min-height:42px;font-size:14.5px;font-weight:500;font-variant-numeric:tabular-nums}
+.time:hover:not(:disabled){background:var(--violet);border-color:var(--violet);color:#fff}
+.time:disabled{background:#F1F2F6;border-color:var(--line);color:#A5ABB8;text-decoration:line-through;cursor:not-allowed}
+.legend{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.frm{display:flex;flex-direction:column;gap:10px}
+.sum{background:var(--lav);border-radius:12px;padding:10px 12px;font-weight:500;display:flex;align-items:center;gap:8px}
+.frm label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.frm input,.frm select{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;background:#fff;font-size:15px;color:var(--ink)}
+.frm input:focus,.frm select:focus{border-color:var(--violet);outline:2px solid rgba(109,79,208,.25)}
+.err{color:var(--danger);font-size:13px;min-height:18px}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:999px;padding:0 20px;min-height:44px;font-weight:500;font-size:15px}
+.btn:hover{background:var(--violet-d)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--violet);background:var(--lav)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.okc{display:flex;flex-direction:column;gap:10px;white-space:normal}
+.okh{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ok)}
+.okh span{width:30px;height:30px;border-radius:99px;background:var(--ok-bg);display:inline-flex;align-items:center;justify-content:center}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px;margin:0}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:500}
+.emg{background:var(--danger-bg);border:1px solid #F2C4C8!important;color:#4A0E15;white-space:normal}
+.emg .eh{display:flex;gap:10px;align-items:center;font-weight:600;color:var(--danger);margin-bottom:8px}
+.big{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #F2C4C8;border-radius:14px;padding:10px 14px;margin-top:8px}
+.big small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+.big a{font-size:26px;font-weight:700;color:var(--danger);text-decoration:none;font-variant-numeric:tabular-nums;line-height:1.1}
+.big a.n{font-size:19px;color:var(--navy)}
+.emg p{margin:10px 0 0;font-size:13.5px}
+.cc{display:flex;flex-direction:column;gap:8px;white-space:normal}
+.cc div{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.cc div:last-child{border-bottom:0;padding-bottom:0}
+.cc span{color:var(--muted)}
+.chips{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);overflow-x:auto;background:#fff}
+.chips button{flex:0 0 auto;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;white-space:nowrap}
+.chips button:hover{border-color:var(--violet);background:var(--lav)}
+.inp{display:flex;gap:8px;padding:10px 14px 14px;background:#fff}
+.inp input{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 18px;min-height:48px;background:var(--bg);font-size:15px}
+.inp input:focus{outline:2px solid rgba(109,79,208,.3);border-color:var(--violet)}
+.inp button{width:48px;height:48px;flex:0 0 auto;border-radius:999px;border:0;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center}
+.inp button:hover{background:var(--violet-d)}
+:root[dir="rtl"] .inp button svg{transform:scaleX(-1)}
+
+/* contact */
+.band{margin-top:84px;background:linear-gradient(135deg,#15305A 0%,#0B1A32 62%);color:#fff;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(125,92,235,.55),rgba(125,92,235,0) 70%);inset-block-start:-180px;inset-inline-end:-120px;pointer-events:none}
+.band .wrap{position:relative;padding-block:72px}
+.band h2{color:#fff}
+.band .eyebrow{color:#B9A8FF}
+.band .sub{color:#B8C4DA}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.cc2{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cc2 .ic{width:44px;height:44px;border-radius:13px;background:rgba(150,120,255,.22);color:#D5CBFF;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.cc2 small{color:#B8C4DA;font-size:14px}
+.cc2 .v{font-size:22px;font-weight:600;color:#fff;text-decoration:none;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cc2 .v:hover{color:#D5CBFF}
+.cc2.em{background:rgba(198,47,58,.16);border-color:rgba(255,140,150,.4)}
+.cc2.em .ic{background:rgba(255,120,130,.25);color:#FFC5CA}
+.cc2.em .v{font-size:34px;font-weight:700}
+.loc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.mapc{border-radius:20px;border:1px solid rgba(255,255,255,.14);min-height:230px;position:relative;overflow:hidden;background:
+  linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/36px 36px,
+  linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/36px 36px,
+  linear-gradient(160deg,#1B3A6B,#0F2447)}
+.mapc svg.r{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;top:44%;left:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.pin .d{width:46px;height:46px;border-radius:999px 999px 999px 4px;transform:rotate(-45deg);background:var(--violet);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(150,120,255,.28)}
+.pin .d svg{transform:rotate(45deg)}
+.mapc .lb{position:absolute;inset-inline-start:16px;bottom:14px;background:rgba(11,26,50,.7);padding:6px 12px;border-radius:999px;font-size:13px}
+.addr{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.addr h3{margin:0;font-size:22px;font-weight:600}
+.addr p{margin:0;color:#B8C4DA}
+.addr .hrs{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.addr .hrs div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:6px}
+.addr .hrs div:last-child{border:0}
+.maplink{align-self:flex-start;background:#fff;color:var(--navy);text-decoration:none;border-radius:999px;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.maplink:hover{background:var(--lav)}
+footer{padding-block:32px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+footer p{margin:0;font-size:13px;line-height:1.7;color:var(--muted);max-width:520px;display:flex;gap:8px;align-items:flex-start;text-align:start}
+footer p svg{flex:0 0 auto;margin-top:3px;color:var(--violet)}
+footer img{width:112px;height:auto;display:block}
+
+@media (max-width:1020px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .assist{grid-template-columns:minmax(0,1fr);padding:28px}
+  .cgrid{grid-template-columns:minmax(0,1fr)}
+  .loc{grid-template-columns:minmax(0,1fr)}
+  .nav .lnk{display:none}
+}
+.bar{display:none}
+@media (max-width:600px){
+  body{font-size:15px;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .top{padding-block:12px;gap:8px}
+  .brand{font-size:15px;white-space:nowrap;gap:8px}
+  .pill{height:40px;padding:0 12px;font-size:14px}
+  .pill.solid svg{display:none}
+  .hero{padding:20px 16px 0;border-radius:24px;gap:8px}
+  .hero-l{flex:1 1 100%}
+  .stage{width:300px;height:410px}
+  .disc{width:300px;height:300px}
+  .clip{border-radius:0 0 150px 150px;clip-path:inset(-20% -10% 0 -10% round 0 0 150px 150px)}
+  .portrait{width:278px;height:410px}
+  .chipf{top:318px;inset-inline-start:-6px;padding:7px 11px 7px 9px}
+  .heartf{top:34px;inset-inline-end:2px;width:40px;height:40px}
+  .hero-r{flex:1 1 100%;padding-bottom:28px;gap:14px}
+  h1{font-size:32px}
+  .lead{font-size:15.5px}
+  .ctas{flex-direction:column}
+  .cta,.cta2{width:100%;justify-content:flex-start}
+  .cta2{justify-content:center}
+  section.s{padding-block:52px 0}
+  h2{font-size:26px}
+  .sub{font-size:15.5px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
+  .svc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:16px;border-radius:18px}
+  .svc .ic{grid-row:span 2;width:44px;height:44px}
+  .svc h3{font-size:16.5px}
+  .svc p{font-size:14px}
+  .assist{padding:20px 12px 12px;border-radius:24px;gap:18px}
+  .al{padding-inline:6px;gap:14px}
+  .avatar-big{width:60px;height:60px}
+  .caps{display:none}
+  .warn{font-size:13.5px;padding:12px 14px}
+  .chat{height:calc(100vh - 150px);min-height:520px;max-height:640px;border-radius:20px}
+  .ch{padding:10px 12px;gap:10px}
+  .ch .nm b{font-size:14px}
+  .sos{padding:0;width:40px;justify-content:center}
+  .sos .st{display:none}
+  .log{padding:12px}
+  .m{max-width:92%;font-size:14.5px}
+  .times{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .inp{padding:8px 12px 12px}
+  .band{margin-top:56px}
+  .band .wrap{padding-block:48px}
+  .cgrid{gap:10px;margin-top:24px}
+  .cc2{padding:16px;border-radius:18px}
+  .cc2 .v{font-size:20px}
+  .cc2.em .v{font-size:30px}
+  .addr{padding:18px}
+  .mapc{min-height:180px}
+  footer{padding-block:24px 16px}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .bar button,.bar a{flex:1 1 0;min-height:50px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15.5px;text-decoration:none;border:0}
+  .bar button{background:var(--violet);color:#fff}
+  .bar a{background:var(--danger-bg);color:var(--danger);border:1px solid #F2C4C8}
+}
+</style>
+
+<div id="app"></div>
+
+<script>
+(function(){
+var STR={
+en:{
+ dir:'ltr', name:'Dr. Sally Alrefaay', spec:'Cardiologist', city:'Dubai', lang:'العربية',
+ nav:{services:'Services',assistant:'Digital assistant',contact:'Contact'},
+ book:'Book now', talk:'Talk to Dr. Sally', digital:'Digital version', bookAppt:'Book an appointment',
+ lead:'Specialised in diagnosing and treating heart conditions. Helps patients understand their heart health and builds a clear treatment and prevention plan with ongoing follow-up.',
+ hours:'Mon to Fri · 9 AM to 7 PM', barBook:'Book', barCall:'Emergency',
+ svcEyebrow:'Services', svcTitle:'Heart care, from first check to follow-up',
+ svcSub:'Everything is carried out at the clinic in Dubai. Prices are set by the clinic and confirmed when you book.',
+ svc:[
+  ['heartpulse','Heart check-up','Full cardiac assessment with history, examination and a risk review.'],
+  ['activity','ECG','Resting 12-lead electrocardiogram, read during the same visit.'],
+  ['stetho','Echocardiography','Heart ultrasound to assess structure, valves and pumping function.'],
+  ['gauge','Stress test','Exercise test to see how your heart responds under load.'],
+  ['clock','Holter monitoring','24 to 48 hour rhythm recording for palpitations and dizziness.'],
+  ['heart','Blood pressure care','Diagnosis, home-monitoring plans and medication review.'],
+  ['drop','Cholesterol and prevention','Risk scoring and lifestyle plans to lower the chance of heart disease.'],
+  ['repeat','Follow-up and after-care','Ongoing review after procedures, hospital stays or a new diagnosis.']
+ ],
+ asEyebrow:'Digital assistant', asTitle:'Meet the digital version of Dr. Sally',
+ asSub:'Ask about the clinic, see which appointments are open and book one without a phone call.',
+ caps:[
+  ['calendar','See open appointments','Pick a day and a time. Taken slots are greyed out.'],
+  ['check','Book in under a minute','Share your name and phone number and get a confirmation.'],
+  ['pin','Answers about the clinic','Hours, services, location and contact numbers.']
+ ],
+ warnT:'The assistant is not a doctor.', warnB:'It does not diagnose or give medical advice. In an emergency call 998.',
+ chatName:'Dr. Sally · Digital version', online:'Online now', sos:'Emergency', ph:'Type your question', send:'Send',
+ chips:['Book an appointment','Clinic hours','Services','Where are you?','My appointments'],
+ hello:"Hi! I'm the digital version of Dr. Sally Alrefaay. I can answer questions about the clinic, show open appointments and book one for you.",
+ slotsT:'Open appointments. Pick a day, then a time:', slotsL:'Greyed times are already taken.', today:'Today',
+ noSlots:'No free times left on this day.',
+ formT:'Almost done. Add your details to confirm:', fName:'Full name', fPhone:'Phone number', fReason:'Reason for visit',
+ reasons:['Heart check-up','ECG','Echocardiography','Follow-up visit','Other'],
+ confirm:'Confirm booking', change:'Change time', errName:'Please enter your name.', errPhone:'Please enter a valid phone number.',
+ sorry:'That time was just taken. Please pick another.',
+ okT:'Booking confirmed', kDoc:'Doctor', kDate:'Date', kTime:'Time', kPlace:'Place', kRef:'Reference', kReason:'Reason',
+ cancel:'Cancel this appointment', cancelled:'Your appointment on {d} at {t} is cancelled and the time is free again.',
+ okTail:'Please arrive 10 minutes early. This is a demo booking.',
+ mine0:'You have no appointments yet. Would you like to book one?', mine1:'Your appointments:',
+ hoursA:'The clinic is open Monday to Friday, 9:00 AM to 7:00 PM. Closed on weekends.',
+ svcA:'Dr. Sally offers heart check-ups, ECG, echocardiography, stress tests, Holter monitoring, blood pressure care, cholesterol and prevention plans, and follow-up. Prices are set by the clinic and confirmed when you book. Shall I show open appointments?',
+ locA:'The clinic is in Dubai, United Arab Emirates. The map and contact details are in the Contact section below.',
+ contactT:'Clinic contact numbers:', cReception:'Reception', cWa:'WhatsApp',
+ emgT:'If this is an emergency, call 998 now', emgAmb:'Ambulance', emgAmbS:'Dubai · free, 24 hours', emgDoc:'Dr. Sally urgent line', emgDocS:'For existing patients, urgent matters only',
+ emgNote:"I'm an AI assistant and can't assess symptoms. Do not wait for a reply here. Chest pain, trouble breathing, fainting or heavy bleeding need an ambulance.",
+ thanks:"You're welcome! Anything else I can help with?",
+ hi:'Hello! How can I help? I can book an appointment or answer questions about the clinic.',
+ fallback:"Thanks. Dr. Sally reviews medical questions personally. Shall I book you a consultation, or show the clinic's contact numbers?",
+ re:{emg:/emerg|chest|breath|faint|collaps|bleed|heart attack|ambulance|urgent|speak to (the )?doctor|contact (the )?doctor|severe/,
+  cancel:/cancel|reschedule/, book:/book|appoint|slot|visit|reserve|schedule|available/, mine:/my appoint|my booking/,
+  hours:/hour|open|when|time/, contact:/phone|number|whatsapp|call|contact|email/, loc:/where|location|address|map|dubai/,
+  svc:/service|price|cost|how much|ecg|echo|test|check/, thanks:/thank/, hi:/^(hi|hello|hey|good )/},
+ contactEy:'Contact', contactTitle:'Reach Dr. Sally’s clinic',
+ contactSub:'Call, message on WhatsApp, or use the digital assistant above to book. If it is an emergency, call the ambulance first.',
+ cl:['Clinic reception','WhatsApp','Dr. Sally urgent line'], clS:['Mon to Fri, 9 AM to 7 PM','Messages answered in working hours','Existing patients, urgent matters only'],
+ amb:'Ambulance (emergency)', ambS:'Dubai · 24 hours · free', pol:'Police 999 · Fire 997',
+ addrT:'Dubai, United Arab Emirates', addrS:'The full street address will be added by the clinic.', open:'Opening hours', days:['Monday to Friday','Saturday and Sunday'], dv:['9:00 AM to 7:00 PM','Closed'],
+ maps:'Open in Maps', mapLb:'Dubai',
+ disc:'An AI assistant, not the doctor. It cannot give medical advice. In an emergency call 998.',
+ tzName:'en-GB', ap:['AM','PM']
+},
+ar:{
+ dir:'rtl', name:'د. سالي الرفاعي', spec:'أخصائية أمراض القلب', city:'دبي', lang:'English',
+ nav:{services:'الخدمات',assistant:'المساعد الرقمي',contact:'التواصل'},
+ book:'احجز الآن', talk:'تحدّث مع د. سالي', digital:'النسخة الرقمية', bookAppt:'احجز موعداً',
+ lead:'متخصصة في تشخيص وعلاج أمراض القلب. تساعد المرضى على فهم صحة قلبهم وتضع خطة علاج ووقاية واضحة مع متابعة مستمرة.',
+ hours:'الاثنين إلى الجمعة · 9 ص إلى 7 م', barBook:'احجز موعداً', barCall:'طوارئ',
+ svcEyebrow:'الخدمات', svcTitle:'رعاية القلب، من أول فحص حتى المتابعة',
+ svcSub:'تُقدَّم جميع الخدمات في العيادة في دبي. الأسعار تحددها العيادة وتؤكَّد عند الحجز.',
+ svc:[
+  ['heartpulse','فحص القلب الشامل','تقييم كامل للقلب يشمل التاريخ المرضي والفحص السريري ومراجعة عوامل الخطر.'],
+  ['activity','تخطيط القلب (ECG)','تخطيط كهربائي للقلب بـ 12 قطباً أثناء الراحة، يُقرأ في نفس الزيارة.'],
+  ['stetho','إيكو القلب','موجات صوتية للقلب لتقييم بنيته وصماماته ووظيفة الضخ.'],
+  ['gauge','اختبار الجهد','اختبار بالمجهود لمعرفة استجابة القلب تحت الحِمل.'],
+  ['clock','جهاز هولتر','تسجيل نظم القلب لمدة 24 إلى 48 ساعة لحالات الخفقان والدوخة.'],
+  ['heart','ضغط الدم','التشخيص وخطط المراقبة المنزلية ومراجعة الأدوية.'],
+  ['drop','الكوليسترول والوقاية','تقدير المخاطر وخطط نمط الحياة لتقليل احتمال أمراض القلب.'],
+  ['repeat','المتابعة وما بعد العلاج','مراجعة مستمرة بعد الإجراءات أو دخول المستشفى أو تشخيص جديد.']
+ ],
+ asEyebrow:'المساعد الرقمي', asTitle:'تعرّف على النسخة الرقمية من د. سالي',
+ asSub:'اسأل عن العيادة، شاهد المواعيد المتاحة واحجز موعدك بدون اتصال هاتفي.',
+ caps:[
+  ['calendar','شاهد المواعيد المتاحة','اختر اليوم والوقت. الأوقات المحجوزة تظهر باهتة.'],
+  ['check','احجز في أقل من دقيقة','اكتب اسمك ورقم هاتفك واستلم تأكيد الحجز.'],
+  ['pin','إجابات عن العيادة','ساعات الدوام والخدمات والموقع وأرقام التواصل.']
+ ],
+ warnT:'المساعد ليس طبيباً.', warnB:'لا يشخّص الحالات ولا يقدّم نصائح طبية. في الطوارئ اتصل بالرقم 998.',
+ chatName:'د. سالي · النسخة الرقمية', online:'متصلة الآن', sos:'طوارئ', ph:'اكتب سؤالك', send:'إرسال',
+ chips:['احجز موعداً','ساعات الدوام','الخدمات','أين العيادة؟','مواعيدي'],
+ hello:'أهلاً! أنا النسخة الرقمية من د. سالي الرفاعي. أجيب عن أسئلتك حول العيادة، وأعرض المواعيد المتاحة وأحجز لك موعداً.',
+ slotsT:'المواعيد المتاحة. اختر اليوم ثم الوقت:', slotsL:'الأوقات الباهتة محجوزة مسبقاً.', today:'اليوم',
+ noSlots:'لا توجد أوقات متاحة في هذا اليوم.',
+ formT:'أوشكنا على الانتهاء. أضف بياناتك لتأكيد الحجز:', fName:'الاسم الكامل', fPhone:'رقم الهاتف', fReason:'سبب الزيارة',
+ reasons:['فحص القلب الشامل','تخطيط القلب','إيكو القلب','زيارة متابعة','أخرى'],
+ confirm:'تأكيد الحجز', change:'تغيير الوقت', errName:'الرجاء كتابة اسمك.', errPhone:'الرجاء كتابة رقم هاتف صحيح.',
+ sorry:'تم حجز هذا الوقت للتو. الرجاء اختيار وقت آخر.',
+ okT:'تم تأكيد الحجز', kDoc:'الطبيبة', kDate:'التاريخ', kTime:'الوقت', kPlace:'المكان', kRef:'رقم الحجز', kReason:'السبب',
+ cancel:'إلغاء هذا الموعد', cancelled:'تم إلغاء موعدك يوم {d} الساعة {t} وأصبح الوقت متاحاً من جديد.',
+ okTail:'الرجاء الحضور قبل الموعد بعشر دقائق. هذا حجز تجريبي.',
+ mine0:'ليس لديك مواعيد بعد. هل تريد حجز موعد؟', mine1:'مواعيدك:',
+ hoursA:'العيادة مفتوحة من الاثنين إلى الجمعة، من 9:00 صباحاً حتى 7:00 مساءً، ومغلقة في عطلة نهاية الأسبوع.',
+ svcA:'تقدّم د. سالي فحص القلب الشامل، تخطيط القلب، إيكو القلب، اختبار الجهد، جهاز هولتر، متابعة ضغط الدم، الكوليسترول والوقاية، والمتابعة بعد العلاج. الأسعار تحددها العيادة وتؤكَّد عند الحجز. هل أعرض عليك المواعيد المتاحة؟',
+ locA:'العيادة في دبي، الإمارات العربية المتحدة. تجد الخريطة وبيانات التواصل في قسم التواصل بالأسفل.',
+ contactT:'أرقام التواصل مع العيادة:', cReception:'الاستقبال', cWa:'واتساب',
+ emgT:'إذا كانت حالة طارئة، اتصل بالرقم 998 الآن', emgAmb:'الإسعاف', emgAmbS:'دبي · مجاني · على مدار الساعة', emgDoc:'الخط العاجل لـ د. سالي', emgDocS:'للمرضى الحاليين، للأمور العاجلة فقط',
+ emgNote:'أنا مساعد ذكاء اصطناعي ولا أستطيع تقييم الأعراض. لا تنتظر ردّاً هنا. ألم الصدر وصعوبة التنفس والإغماء والنزيف الشديد تحتاج إلى إسعاف.',
+ thanks:'على الرحب والسعة! هل أستطيع مساعدتك بشيء آخر؟',
+ hi:'أهلاً بك! كيف أساعدك؟ أستطيع حجز موعد أو الإجابة عن أسئلتك حول العيادة.',
+ fallback:'شكراً لك. تراجع د. سالي الأسئلة الطبية بنفسها. هل أحجز لك استشارة أم أعرض أرقام التواصل مع العيادة؟',
+ re:{emg:/طوار|إسعاف|اسعاف|الم في الصدر|ألم في الصدر|ألم الصدر|ضيق (ال)?نفس|ضيق في التنفس|إغماء|اغماء|نزيف|جلطة|نوبة قلبية|عاجل|الطبيبة|كلم/,
+  cancel:/إلغاء|الغاء|ألغي|الغي|تأجيل/, book:/موعد|احجز|حجز|مواعيد|متاح/, mine:/مواعيدي|حجزي/,
+  hours:/ساعات|دوام|مفتوح|متى|وقت/, contact:/رقم|هاتف|اتصال|واتساب|تواصل|ايميل|بريد/, loc:/وين|اين|أين|عنوان|موقع|خريطة|دبي/,
+  svc:/خدم|سعر|اسعار|أسعار|تكلف|تخطيط|ايكو|إيكو|فحص|اختبار/, thanks:/شكر|يعطيك/, hi:/^(مرحبا|اهلا|أهلا|هلا|السلام)/},
+ contactEy:'التواصل', contactTitle:'تواصل مع عيادة د. سالي',
+ contactSub:'اتصل، أو راسل عبر واتساب، أو استخدم المساعد الرقمي في الأعلى للحجز. في الحالات الطارئة اتصل بالإسعاف أولاً.',
+ cl:['استقبال العيادة','واتساب','الخط العاجل لـ د. سالي'], clS:['الاثنين إلى الجمعة، 9 ص إلى 7 م','نرد على الرسائل في أوقات الدوام','للمرضى الحاليين، للأمور العاجلة فقط'],
+ amb:'الإسعاف (طوارئ)', ambS:'دبي · على مدار الساعة · مجاني', pol:'الشرطة 999 · الإطفاء 997',
+ addrT:'دبي، الإمارات العربية المتحدة', addrS:'ستضيف العيادة العنوان التفصيلي الكامل.', open:'ساعات الدوام', days:['الاثنين إلى الجمعة','السبت والأحد'], dv:['9:00 ص إلى 7:00 م','مغلق'],
+ maps:'افتح في الخرائط', mapLb:'دبي',
+ disc:'مساعد ذكاء اصطناعي وليس الطبيبة. لا يقدّم نصائح طبية. في الطوارئ اتصل بالرقم 998.',
+ tzName:'ar-AE-u-nu-latn', ap:['ص','م']
+}};
+
+/* placeholder contact numbers, to be replaced by the clinic's real ones */
+var PH={reception:'+971 4 000 0000',wa:'+971 50 000 0000',urgent:'+971 50 111 0000'};
+var tel=function(n){return n.replace(/[^+\d]/g,'');};
+
+var IC={
+ heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+ heartpulse:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+ activity:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+ stetho:'<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+ gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+ drop:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+ repeat:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+ calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+ msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+ pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+ x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+ insta:'<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
+ xs:'<path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>',
+ lin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+ fb:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+ ext:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>'
+};
+function ic(n,s,sw){s=s||20;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||1.75)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>';}
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var lang='en', S=STR.en;
+var bookings=[], draft=null, selDay=0, msgs=[], typing=false, shown=0, refN=1040;
+
+/* appointments */
+function pad(n){return (n<10?'0':'')+n;}
+function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+var TIMES=[[9,0],[10,0],[11,0],[12,30],[14,0],[15,0],[16,0],[17,0],[18,0]];
+function hash(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
+function fmtT(t){var h=t[0],m=t[1],ap=h>=12?S.ap[1]:S.ap[0],h12=h%12===0?12:h%12;return h12+':'+pad(m)+' '+ap;}
+function days(){
+  var out=[],d=new Date();if(d.getHours()>=17)d.setDate(d.getDate()+1);
+  while(out.length<5){var w=d.getDay();if(w!==0&&w!==6)out.push(new Date(d));d.setDate(d.getDate()+1);}
+  return out;
+}
+function dayLabel(d,opt){return new Intl.DateTimeFormat(S.tzName,opt).format(d);}
+function taken(d,t){
+  if(hash(key(d)+t.join(':'))%3===0)return true;
+  for(var i=0;i<bookings.length;i++)if(bookings[i].k===key(d)&&bookings[i].t===t.join(':'))return true;
+  var now=new Date();if(key(d)===key(now)&&(t[0]*60+t[1])<=(now.getHours()*60+now.getMinutes()+60))return true;
+  return false;
+}
+function findBooking(k,t){for(var i=0;i<bookings.length;i++)if(bookings[i].k===k&&bookings[i].t===t)return bookings[i];}
+
+/* chat logic */
+function bot(m){m.from='bot';msgs.push(m);}
+function slotsMsg(){msgs=msgs.filter(function(m){return m.type!=='slots';});draft=null;bot({type:'slots'});}
+function reply(q){
+  var t=q.toLowerCase().trim(),R=S.re;
+  if(R.emg.test(t)){bot({type:'emg'});return;}
+  if(R.cancel.test(t)){
+    if(!bookings.length){bot({type:'text',text:S.mine0});return;}
+    bot({type:'mine'});return;}
+  if(R.mine.test(t)){bot(bookings.length?{type:'mine'}:{type:'text',text:S.mine0});return;}
+  if(R.book.test(t)){slotsMsg();return;}
+  if(R.hours.test(t)){bot({type:'text',text:S.hoursA});return;}
+  if(R.contact.test(t)){bot({type:'contact'});return;}
+  if(R.loc.test(t)){bot({type:'text',text:S.locA});return;}
+  if(R.svc.test(t)){bot({type:'text',text:S.svcA});return;}
+  if(R.thanks.test(t)){bot({type:'text',text:S.thanks});return;}
+  if(R.hi.test(t)){bot({type:'text',text:S.hi});return;}
+  bot({type:'text',text:S.fallback});
+}
+function ask(q){
+  q=(q||'').trim();if(!q)return;
+  msgs.push({from:'user',type:'text',text:q});typing=true;draw();
+  setTimeout(function(){typing=false;reply(q);draw();},550);
+}
+function numLink(n,cls){return '<a class="'+(cls||'')+'" href="tel:'+tel(n)+'"><bdi class="num">'+esc(n)+'</bdi></a>';}
+
+function renderMsg(m,i){
+  var cls=(i>=shown?' rise':'');
+  if(m.from==='user')return '<div class="m user'+cls+'">'+esc(m.text)+'</div>';
+  if(m.type==='text')return '<div class="m bot'+cls+'">'+esc(m.text)+'</div>';
+  if(m.type==='slots'){
+    var ds=days(),d=ds[selDay]||ds[0],h='<div class="m bot wide'+cls+'"><div class="wt">'+esc(S.slotsT)+'</div><div class="days" role="tablist">';
+    ds.forEach(function(x,j){
+      var wd=dayLabel(x,{weekday:'short'}),dd=dayLabel(x,{day:'numeric',month:'short'});
+      h+='<button type="button" class="day'+(j===selDay?' on':'')+'" role="tab" aria-selected="'+(j===selDay)+'" data-act="day" data-i="'+j+'"><b>'+esc(wd)+'</b>'+esc(dd)+'</button>';
+    });
+    h+='</div><div class="times">';var free=0;
+    TIMES.forEach(function(t){var tk=taken(d,t);if(!tk)free++;h+='<button type="button" class="time" data-act="pick" data-t="'+t.join(':')+'"'+(tk?' disabled':'')+'>'+esc(fmtT(t))+'</button>';});
+    h+='</div>'+(free?'':'<div class="legend">'+esc(S.noSlots)+'</div>')+'<div class="legend">'+esc(S.slotsL)+'</div></div>';
+    return h;
+  }
+  if(m.type==='form'){
+    var dd2=m.d;
+    var h2='<div class="m bot wide'+cls+'"><form class="frm" data-act="submit" novalidate><div class="wt" style="margin:0">'+esc(S.formT)+'</div><div class="sum">'+ic('calendar',18)+'<span>'+esc(dayLabel(dd2,{weekday:'long',day:'numeric',month:'long'}))+' · '+esc(fmtT(m.t))+'</span></div>';
+    h2+='<label for="bk-name">'+esc(S.fName)+'<input id="bk-name" autocomplete="name" value="'+esc(m.name||'')+'"></label>';
+    h2+='<label for="bk-phone">'+esc(S.fPhone)+'<input id="bk-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+971 50 000 0000" value="'+esc(m.phone||'')+'"></label>';
+    h2+='<label for="bk-reason">'+esc(S.fReason)+'<select id="bk-reason">'+S.reasons.map(function(r){return '<option>'+esc(r)+'</option>';}).join('')+'</select></label>';
+    h2+='<div class="err" id="bk-err" role="alert">'+esc(m.err||'')+'</div><div class="row2"><button class="btn" type="submit">'+esc(S.confirm)+'</button><button class="btn ghost" type="button" data-act="change">'+esc(S.change)+'</button></div></form></div>';
+    return h2;
+  }
+  if(m.type==='confirm'){
+    var b=m.b,live=bookings.indexOf(b)>-1;
+    var d3=new Date(b.k+'T00:00:00');
+    return '<div class="m bot wide'+cls+'"><div class="okc"><div class="okh"><span>'+ic('check',16,2.5)+'</span>'+esc(S.okT)+'</div><dl class="kv">'
+     +'<dt>'+esc(S.kDoc)+'</dt><dd>'+esc(S.name)+'</dd><dt>'+esc(S.kDate)+'</dt><dd>'+esc(dayLabel(d3,{weekday:'long',day:'numeric',month:'long'}))+'</dd>'
+     +'<dt>'+esc(S.kTime)+'</dt><dd>'+esc(fmtT(b.t.split(':').map(Number)))+'</dd><dt>'+esc(S.kPlace)+'</dt><dd>'+esc(S.city)+'</dd>'
+     +'<dt>'+esc(S.kReason)+'</dt><dd>'+esc(b.reason)+'</dd><dt>'+esc(S.kRef)+'</dt><dd><bdi class="num">'+esc(b.ref)+'</bdi></dd></dl>'
+     +'<div style="font-size:13.5px;color:var(--muted)">'+esc(S.okTail)+'</div>'
+     +(live?'<div class="row2"><button class="btn ghost sm" type="button" data-act="cancel" data-ref="'+esc(b.ref)+'">'+esc(S.cancel)+'</button></div>':'')+'</div></div>';
+  }
+  if(m.type==='mine'){
+    var h3='<div class="m bot wide'+cls+'"><div class="wt">'+esc(S.mine1)+'</div><div class="okc">';
+    bookings.forEach(function(b){var d4=new Date(b.k+'T00:00:00');
+      h3+='<div class="sum" style="justify-content:space-between;flex-wrap:wrap"><span>'+esc(dayLabel(d4,{weekday:'short',day:'numeric',month:'short'}))+' · '+esc(fmtT(b.t.split(':').map(Number)))+'</span><button class="btn ghost sm" type="button" data-act="cancel" data-ref="'+esc(b.ref)+'">'+esc(S.cancel)+'</button></div>';});
+    return h3+'</div></div>';
+  }
+  if(m.type==='contact'){
+    return '<div class="m bot wide'+cls+'"><div class="wt">'+esc(S.contactT)+'</div><div class="cc"><div><span>'+esc(S.cReception)+'</span>'+numLink(PH.reception)+'</div><div><span>'+esc(S.cWa)+'</span>'+numLink(PH.wa)+'</div></div></div>';
+  }
+  if(m.type==='emg'){
+    return '<div class="m bot wide emg'+cls+'"><div class="eh">'+ic('alert',20,2)+esc(S.emgT)+'</div>'
+     +'<div class="big"><div><b>'+esc(S.emgAmb)+'</b><small>'+esc(S.emgAmbS)+'</small></div>'+numLink('998')+'</div>'
+     +'<div class="big"><div><b>'+esc(S.emgDoc)+'</b><small>'+esc(S.emgDocS)+'</small></div>'+numLink(PH.urgent,'n')+'</div>'
+     +'<p>'+esc(S.emgNote)+'</p></div>';
+  }
+  if(m.type==='info')return '<div class="m bot'+cls+'">'+esc(m.text)+'</div>';
+  return '';
+}
+function draw(){
+  var log=document.getElementById('log');if(!log)return;
+  var h=msgs.map(renderMsg).join('');
+  if(typing)h+='<div class="m bot typing" aria-label="..."><i></i><i></i><i></i></div>';
+  log.innerHTML=h;shown=msgs.length;
+  log.scrollTop=log.scrollHeight;
+}
+function go(id,focus){
+  var el=document.querySelector('[data-sec="'+id+'"]');if(!el)return;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+  if(focus)setTimeout(function(){var i=document.getElementById('chat-in');if(i)i.focus({preventScroll:true});},500);
+}
+
+function logoSvg(){return '';}
+function build(){
+  S=STR[lang];
+  var root=document.documentElement;root.lang=lang;root.dir=S.dir;
+  document.title=S.name;
+  var h='';
+  h+='<div class="wrap"><header class="top"><div class="brand"><i></i>'+esc(S.name)+'</div><nav class="nav" aria-label="Main">'
+   +'<button class="lnk" type="button" data-go="services">'+esc(S.nav.services)+'</button><button class="lnk" type="button" data-go="chat">'+esc(S.nav.assistant)+'</button><button class="lnk" type="button" data-go="contact">'+esc(S.nav.contact)+'</button>'
+   +'<button class="pill langbtn" type="button" id="langbtn" lang="'+(lang==='en'?'ar':'en')+'">'+esc(S.lang)+'</button>'
+   +'<button class="pill solid" type="button" data-book="1">'+ic('calendar',18)+esc(S.book)+'</button></nav></header></div>';
+  /* hero */
+  h+='<div class="wrap"><section class="hero" aria-label="'+esc(S.name)+'"><div class="hero-l"><div class="stage"><div class="disc"></div><div class="clip"><div class="portrait">'
+   +'<img class="human" src="doctor.png" alt="'+esc(S.name)+'"><img class="robot" src="doctor-digital.png" alt=""><span class="rline" aria-hidden="true"></span></div></div>'
+   +'<div class="floaty"><div class="chipf"><span class="ic">'+ic('heartpulse',18)+'</span><div><b>'+esc(S.spec)+'</b><small>'+esc(S.city)+'</small></div></div></div>'
+   +'<span class="floaty2 heartf">'+ic('activity',22)+'</span></div></div>'
+   +'<div class="hero-r"><span class="tag">'+ic('heartpulse',16)+esc(S.spec)+'</span><h1>'+esc(S.name)+'</h1><p class="lead">'+esc(S.lead)+'</p>'
+   +'<div class="ctas"><button type="button" class="cta pulse" data-go="chat" data-focus="1"><span class="o">'+ic('msg',18)+'</span><span class="t"><b>'+esc(S.talk)+'</b><small>'+esc(S.digital)+'</small></span></button>'
+   +'<button type="button" class="cta2" data-book="1">'+ic('calendar',20)+esc(S.bookAppt)+'</button></div>'
+   +'<div class="soc"><a href="#" aria-label="Instagram">'+ic('insta')+'</a><a href="#" aria-label="X">'+ic('xs')+'</a><a href="#" aria-label="LinkedIn">'+ic('lin')+'</a><a href="#" aria-label="Facebook">'+ic('fb')+'</a></div>'
+   +'<div class="facts"><span class="fact">'+ic('pin',15)+esc(S.city)+'</span><span class="fact">'+ic('clock',15)+esc(S.hours)+'</span></div></div></section></div>';
+  /* services */
+  h+='<div class="wrap"><section class="s" data-sec="services"><div class="eyebrow">'+esc(S.svcEyebrow)+'</div><h2>'+esc(S.svcTitle)+'</h2><p class="sub">'+esc(S.svcSub)+'</p><div class="grid">';
+  S.svc.forEach(function(x){h+='<article class="svc"><div class="ic">'+ic(x[0],24)+'</div><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p></article>';});
+  h+='</div></section></div>';
+  /* assistant + chat */
+  h+='<div class="wrap"><section class="s" data-sec="chat"><div class="assist"><div class="al"><div class="avatar-big"><img src="doctor.png" alt=""></div><div><div class="eyebrow">'+esc(S.asEyebrow)+'</div><h2>'+esc(S.asTitle)+'</h2><p class="sub">'+esc(S.asSub)+'</p></div>'
+   +'<ul class="caps">'+S.caps.map(function(c){return '<li><span class="ic">'+ic(c[0],20)+'</span><div><b>'+esc(c[1])+'</b><span>'+esc(c[2])+'</span></div></li>';}).join('')+'</ul>'
+   +'<div class="warn">'+ic('alert',20,2)+'<div><b>'+esc(S.warnT)+'</b>'+esc(S.warnB)+'</div></div></div>'
+   +'<div class="chat" role="region" aria-label="'+esc(S.chatName)+'"><div class="ch"><span class="av"><img src="doctor.png" alt=""></span><div class="nm"><b>'+esc(S.chatName)+'</b><span><i class="blink"></i>'+esc(S.online)+'</span></div>'
+   +'<button type="button" class="sos" data-sos="1" aria-label="'+esc(S.sos)+'">'+ic('alert',16,2)+'<span class="st">'+esc(S.sos)+'</span></button></div>'
+   +'<div class="log" id="log" aria-live="polite"></div>'
+   +'<div class="chips">'+S.chips.map(function(c,i){return '<button type="button" data-chip="'+i+'">'+esc(c)+'</button>';}).join('')+'</div>'
+   +'<form class="inp" id="chat-form" autocomplete="off"><label class="sr" for="chat-in">'+esc(S.ph)+'</label><input id="chat-in" placeholder="'+esc(S.ph)+'" enterkeyhint="send"><button type="submit" aria-label="'+esc(S.send)+'">'+ic('send',18)+'</button></form></div></div></section></div>';
+  /* contact */
+  h+='<div class="band" data-sec="contact"><div class="wrap"><div class="eyebrow">'+esc(S.contactEy)+'</div><h2>'+esc(S.contactTitle)+'</h2><p class="sub">'+esc(S.contactSub)+'</p>'
+   +'<div class="cgrid"><div class="cc2"><span class="ic">'+ic('phone',22)+'</span><small>'+esc(S.cl[0])+'</small><span class="v">'+numLink(PH.reception,'v')+'</span><small>'+esc(S.clS[0])+'</small></div>'
+   +'<div class="cc2"><span class="ic">'+ic('msg',22)+'</span><small>'+esc(S.cl[1])+'</small><span class="v">'+numLink(PH.wa,'v')+'</span><small>'+esc(S.clS[1])+'</small></div>'
+   +'<div class="cc2"><span class="ic">'+ic('heartpulse',22)+'</span><small>'+esc(S.cl[2])+'</small><span class="v">'+numLink(PH.urgent,'v')+'</span><small>'+esc(S.clS[2])+'</small></div></div>'
+   +'<div class="cgrid" style="grid-template-columns:minmax(0,1fr);margin-top:16px"><div class="cc2 em" style="flex-direction:row;align-items:center;gap:18px;flex-wrap:wrap"><span class="ic" style="margin:0">'+ic('alert',22,2)+'</span><div style="flex:1 1 220px"><small>'+esc(S.amb)+'</small><div>'+esc(S.ambS)+' · '+esc(S.pol)+'</div></div>'+numLink('998','v')+'</div></div>'
+   +'<div class="loc"><div class="mapc" role="img" aria-label="'+esc(S.mapLb)+'"><svg class="r" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 190 C80 150 140 210 230 150 S350 120 420 90" stroke="rgba(185,168,255,.45)" stroke-width="10" fill="none"/><path d="M60 -10 C90 70 70 140 120 270" stroke="rgba(255,255,255,.16)" stroke-width="6" fill="none"/><path d="M300 -10 C280 80 320 160 290 270" stroke="rgba(255,255,255,.12)" stroke-width="5" fill="none"/></svg>'
+   +'<div class="pin"><span class="d">'+ic('heartpulse',22,2)+'</span></div><span class="lb">'+esc(S.mapLb)+'</span></div>'
+   +'<div class="addr"><h3>'+esc(S.addrT)+'</h3><p>'+esc(S.addrS)+'</p><div class="hrs"><b>'+esc(S.open)+'</b><div><span>'+esc(S.days[0])+'</span><span>'+esc(S.dv[0])+'</span></div><div><span>'+esc(S.days[1])+'</span><span>'+esc(S.dv[1])+'</span></div></div>'
+   +'<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Dubai" target="_blank" rel="noopener">'+ic('ext',18)+esc(S.maps)+'</a></div></div></div></div>';
+  h+='<div class="wrap"><footer><p>'+ic('shield',16)+'<span>'+esc(S.disc)+'</span></p></footer></div>';
+  h+='<div class="bar"><button type="button" data-book="1">'+ic('calendar',20)+esc(S.barBook)+'</button><a href="tel:998" aria-label="'+esc(S.emgAmb)+' 998">'+ic('phone',20)+esc(S.barCall)+' <bdi class="num">998</bdi></a></div>';
+  document.getElementById('app').innerHTML=h;
+  msgs=[{from:'bot',type:'text',text:S.hello}];shown=0;typing=false;draft=null;selDay=0;
+  draw();
+}
+
+/* events */
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var a=t.closest('[data-act]'),g=t.closest('[data-go]'),bk=t.closest('[data-book]'),sos=t.closest('[data-sos]'),chip=t.closest('[data-chip]');
+  if(t.closest('#langbtn')){lang=lang==='en'?'ar':'en';try{history.replaceState(null,'','#'+lang);}catch(_){}build();window.scrollTo(0,0);return;}
+  if(bk){go('chat',true);ask(S.chips[0]);return;}
+  if(g){go(g.getAttribute('data-go'),g.hasAttribute('data-focus'));return;}
+  if(sos){msgs.push({from:'user',type:'text',text:S.sos});bot({type:'emg'});draw();return;}
+  if(chip){ask(S.chips[+chip.getAttribute('data-chip')]);return;}
+  if(a&&a.tagName!=='FORM'){
+    var act=a.getAttribute('data-act');
+    if(act==='day'){selDay=+a.getAttribute('data-i');draw();}
+    else if(act==='pick'){
+      var ds=days(),d=ds[selDay],tt=a.getAttribute('data-t').split(':').map(Number);
+      msgs=msgs.filter(function(m){return m.type!=='slots'&&m.type!=='form';});
+      msgs.push({from:'user',type:'text',text:dayLabel(d,{weekday:'long',day:'numeric',month:'long'})+' · '+fmtT(tt)});
+      draft={d:d,t:tt};bot({type:'form',d:d,t:tt});draw();
+    }
+    else if(act==='change'){msgs=msgs.filter(function(m){return m.type!=='form';});slotsMsg();draw();}
+    else if(act==='cancel'){
+      var ref=a.getAttribute('data-ref'),idx=-1;bookings.forEach(function(b,i){if(b.ref===ref)idx=i;});
+      if(idx>-1){var b=bookings.splice(idx,1)[0],d5=new Date(b.k+'T00:00:00');
+        bot({type:'text',text:S.cancelled.replace('{d}',dayLabel(d5,{weekday:'long',day:'numeric',month:'long'})).replace('{t}',fmtT(b.t.split(':').map(Number)))});draw();}
+    }
+  }
+});
+document.addEventListener('submit',function(e){
+  var f=e.target;e.preventDefault();
+  if(f.id==='chat-form'){var i=document.getElementById('chat-in');var v=i.value;i.value='';ask(v);return;}
+  if(f.getAttribute('data-act')==='submit'){
+    var nm=document.getElementById('bk-name').value.trim(),ph=document.getElementById('bk-phone').value.trim(),rs=document.getElementById('bk-reason').value;
+    var fm=msgs.filter(function(m){return m.type==='form';})[0];if(!fm)return;
+    var err='';
+    if(nm.length<2)err=S.errName;else if(ph.replace(/\D/g,'').length<7)err=S.errPhone;
+    if(err){document.getElementById('bk-err').textContent=err;return;}
+    var k=key(fm.d),tk=fm.t.join(':');
+    if(findBooking(k,tk)||taken(fm.d,fm.t)){msgs=msgs.filter(function(m){return m.type!=='form';});bot({type:'text',text:S.sorry});slotsMsg();draw();return;}
+    refN+=1;var b={k:k,t:tk,name:nm,phone:ph,reason:rs,ref:'SA-'+refN};bookings.push(b);
+    msgs=msgs.filter(function(m){return m.type!=='form';});
+    msgs.push({from:'user',type:'text',text:nm+' · '+ph});
+    bot({type:'confirm',b:b});draft=null;draw();
+  }
+});
+var h0=(location.hash||'').replace('#','');if(h0==='ar')lang='ar';
+build();
+})();
+</script>
